@@ -12,6 +12,7 @@ const AudioEngine = (() => {
   let _currentToken = 0;
   let _voices = [];
   let _resumeWatchdog = null;
+  let _cancelSpeech = null;
 
   // Persistent singleton HTML5 Audio element (preserves iOS user-gesture unlock)
   let _player = null;
@@ -140,6 +141,10 @@ const AudioEngine = (() => {
 
   function stop() {
     _currentToken++;
+    if (_cancelSpeech) {
+      _cancelSpeech();
+      _cancelSpeech = null;
+    }
     if (_resumeWatchdog) {
       clearInterval(_resumeWatchdog);
       _resumeWatchdog = null;
@@ -194,12 +199,12 @@ const AudioEngine = (() => {
         if (synth.paused) synth.resume();
       }, 4000);
 
-      const finish = () => {
-        if (_resumeWatchdog) { clearInterval(_resumeWatchdog); _resumeWatchdog = null; }
+      const finish = (event) => {
         if (token !== _currentToken) return;
+        if (_resumeWatchdog) { clearInterval(_resumeWatchdog); _resumeWatchdog = null; }
         resetBtnUI();
         const elapsed = Math.max(1.6, (Date.now() - startedAt) / 1000);
-        if (onDone) onDone({ duration: elapsed, engine: 'webspeech' });
+        if (onDone) onDone({ duration: elapsed, engine: 'webspeech', error: event.type === 'error' });
       };
       u.onend = finish;
       u.onerror = finish;
@@ -234,7 +239,9 @@ const AudioEngine = (() => {
     if (btnEl) setBtnSpeaking(btnEl);
 
     return new Promise((resolve) => {
+      _cancelSpeech = () => resolve({ cancelled: true, duration: 0 });
       const done = (info) => {
+        _cancelSpeech = null;
         updateAudioBadge(info && info.engine === 'mp3' ? 'HD 원어민' : '브라우저 음성');
         if (opts.onEnd) opts.onEnd(info);
         resolve(info);

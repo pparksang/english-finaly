@@ -179,6 +179,7 @@ function buildSmartReviewChapter() {
 // ROUTING / TABS
 // ════════════════════════════════════════════════════════
 function switchTab(tab) {
+  if (state.currentTab === 'practice' && tab !== 'practice') Practice.pause();
   stopAutoShadow();
   VoiceRecorder.stopRecord();
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -188,6 +189,7 @@ function switchTab(tab) {
   if (pageEl) pageEl.classList.add('active');
   if (navEl) navEl.classList.add('active');
   state.currentTab = tab;
+  document.getElementById('app').classList.toggle('practice-active', tab === 'practice');
 
   if (tab === 'home') renderHome();
   else if (tab === 'gyeollon') renderGyeollonList();
@@ -288,8 +290,9 @@ function renderHome() {
 
   const streakEl = document.getElementById('home-streak-tag');
   if (streakEl) {
-    streakEl.textContent = `🔥 연속 ${streakDays}일 · 오늘 ${todayCnt}회`;
+    streakEl.textContent = `연속 ${streakDays}일 · 오늘 ${todayCnt}회`;
   }
+  Practice.renderHome();
 
   const rev = buildSmartReviewChapter();
   const srTitle = document.getElementById('home-sr-title');
@@ -344,6 +347,7 @@ function renderChapterList(type, chapters, completedObj, container, badgeEl) {
       <div class="ch-right">
         ${done100 ? '<div class="ch-done-badge">✓ 완료</div>' : `<div class="ch-pct">${chPct}%</div><div class="ch-pbar"><div class="ch-pfill" style="width:${chPct}%"></div></div>`}
         <button type="button" class="ch-swap-mini-btn" onclick="event.stopPropagation(); ${type}OpenChapter(${ci}, 'swap')">🔄 갈아끼우기</button>
+        <button type="button" class="ch-swap-mini-btn ch-practice-btn" onclick="event.stopPropagation(); Practice.open('${type}-${ci}')">▶ 자동연습</button>
       </div>
     </div>`;
   });
@@ -1786,7 +1790,10 @@ function renderPatternHome() {
         <div class="pat-day-pattern">${p.pattern}</div>
         <div class="pat-day-meaning">${p.meaning} · ${p.cards.length}문장</div>
       </div>
-      <button type="button" class="ch-swap-mini-btn" style="margin-top:0" onclick="event.stopPropagation(); patStartDay(${i}, 'swap')">🔄 갈아끼우기</button>
+      <div class="pattern-chapter-actions">
+        <button type="button" class="ch-swap-mini-btn" onclick="event.stopPropagation(); patStartDay(${i}, 'swap')">🔄 갈아끼우기</button>
+        <button type="button" class="ch-swap-mini-btn ch-practice-btn" onclick="event.stopPropagation(); Practice.open('pattern-${i}')">▶ 자동연습</button>
+      </div>
       ${isDone ? '<div class="pat-done-badge">✓</div>' : ''}
     </div>`;
   }).join('');

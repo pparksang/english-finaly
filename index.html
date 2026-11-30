@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="영어공부">
@@ -12,7 +12,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/app-180.png">
 <title>영어공부 — 이미지 연상 & 실전 쉐도잉 스튜디오</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261115v5">
+<link rel="stylesheet" href="css/styles.css?v=20261130">
+<link rel="stylesheet" href="css/practice.css?v=20261130b">
 </head>
 <body>
 <div id="app">
@@ -35,14 +36,31 @@
   <!-- ══════════ HOME ══════════ -->
   <div class="page active" id="page-home">
     <div class="home-page" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch">
-      <div class="home-hero">
-        <div class="hero-top-row">
-          <div class="hero-eyebrow">VISUAL + SHADOWING STUDIO</div>
-          <div class="hero-streak-tag" id="home-streak-tag">🔥 연속 0일 · 오늘 0회</div>
+      <header class="routine-home-header">
+        <h1>영어공부</h1>
+        <div id="home-streak-tag">오늘 0회</div>
+      </header>
+      <section class="routine-launcher" aria-labelledby="routine-title">
+        <h2 id="routine-title">오늘의 자동 연습</h2>
+        <p>듣고, 따라 말하고, 안 보고 말해요.</p>
+        <div class="routine-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="routine-start-row">
+          <button class="routine-primary" type="button" onclick="Practice.open('daily')"><span aria-hidden="true">▶</span> <span id="practice-home-action">6문장 시작</span></button>
+          <label class="routine-count"><span>문장 수</span><select id="practice-length" aria-label="연습 문장 수"><option value="6">6문장</option><option value="12">12문장</option></select></label>
         </div>
-        <div class="hero-title">장면으로 <span>그리고</span><br>입으로 <span>체화하는</span> 영어</div>
-        <div class="hero-sub">HD 원어민 음성 · 결론우선 어순 · 자동 쉐도잉 · 간격반복</div>
+      </section>
+      <div class="routine-shortcuts">
+        <button type="button" onclick="Practice.open('review')"><b>복습</b><small id="practice-review-info">어려웠던 문장</small></button>
+        <button type="button" onclick="Practice.open('work')"><b>업무 영어</b><small>납기 · 견적 · 거래처</small></button>
       </div>
+      <section class="routine-library" aria-labelledby="routine-library-title">
+        <h2 id="routine-library-title">내 문장 모음</h2>
+        <div class="routine-library-links">
+          <button type="button" onclick="switchTab('gyeollon')"><b>결론부터 말하기</b><small id="library-gyeollon-count"></small></button>
+          <button type="button" onclick="switchTab('mouse')"><b>Mouth Dance</b><small id="library-mouse-count"></small></button>
+          <button type="button" onclick="switchTab('pattern')"><b>패턴영어</b><small id="library-pattern-count"></small></button>
+        </div>
+      </section>
 
       <div class="streak-bar">
         <div class="streak-pill gold">
@@ -137,12 +155,40 @@
         </div>
       </div>
 
-      <div class="tip-banner">
-        💡 <strong>효과 200% 공부 루틴:</strong><br>
-        1️⃣ <strong>🎨 연상카드</strong>로 머릿속 장면 + [결론→배경] 카메라 어순 파악<br>
-        2️⃣ <strong>🔄 갈아끼우기</strong>로 뼈대는 두고 내 일상 단어만 바꿔 3연속 말하기<br>
-        3️⃣ <strong>🎙 자동쉐도잉</strong>에서 무자막 듣기→보고 따라하기→내 목소리 녹음 비교!
+    </div>
+  </div>
+
+  <div class="page" id="page-practice" aria-label="자동 연습">
+    <header class="practice-header">
+      <button type="button" class="practice-back" onclick="Practice.exit()" aria-label="연습 나가기">←</button>
+      <h1 id="practice-title">자동 연습</h1>
+      <span id="practice-count"></span>
+    </header>
+    <progress id="practice-progress" class="practice-progress" aria-label="완료한 문장"></progress>
+    <div class="practice-main">
+      <div class="practice-steps" aria-label="연습 순서">
+        <span data-phase="listen">1 듣기</span><span data-phase="shadow">2 따라 말하기</span><span data-phase="recall">3 안 보고 말하기</span>
       </div>
+      <article id="practice-card" class="practice-card">
+        <p id="practice-phase" class="practice-phase" aria-live="polite"></p>
+        <p id="practice-en" class="practice-en" lang="en" hidden></p>
+        <p id="practice-ko" class="practice-ko" hidden></p>
+        <p id="practice-tip" class="practice-tip" hidden></p>
+        <div id="practice-clock" class="practice-clock" hidden><span id="practice-seconds"></span><progress id="practice-timer" aria-label="말하기 남은 시간"></progress></div>
+      </article>
+      <div id="practice-rating" class="practice-rating">
+        <button type="button" id="practice-hard" onclick="Practice.toggleHard()" aria-pressed="false">어려움</button>
+        <button type="button" id="practice-answer" onclick="Practice.toggleAnswer()" aria-pressed="false">영어 보기</button>
+        <select id="practice-rate" aria-label="재생 속도" onchange="AudioEngine.setRate(Number(this.value))">
+          <option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1">1.0×</option><option value="1.15">1.15×</option>
+        </select>
+      </div>
+      <button type="button" id="practice-retry" class="practice-retry" onclick="Practice.retryHard()" hidden></button>
+    </div>
+    <div class="practice-controls">
+      <button type="button" id="practice-prev" onclick="Practice.move(-1)" aria-label="이전 문장">←</button>
+      <button type="button" class="routine-primary" id="practice-toggle" onclick="Practice.toggle()">시작</button>
+      <button type="button" id="practice-next" onclick="Practice.move(1)" aria-label="다음 문장">→</button>
     </div>
   </div>
 
@@ -212,9 +258,10 @@
 </div>
 
 <script src="js/data.js?v=20261115v5"></script>
-<script src="js/audio.js?v=20261115v5"></script>
+<script src="js/audio.js?v=20261130"></script>
 <script src="js/visuals.js?v=20261115v5"></script>
 <script src="js/swaps.js?v=20261115v5"></script>
-<script src="js/app.js?v=20261115v5"></script>
+<script src="js/app.js?v=20261130b"></script>
+<script src="js/practice.js?v=20261130b"></script>
 </body>
 </html>
