@@ -6,14 +6,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="영어공부">
-<meta name="theme-color" content="#0a0a0f">
+<meta name="theme-color" content="#0d1914">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/app-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/app-180.png">
 <title>영어공부 — 이미지 연상 & 실전 쉐도잉 스튜디오</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=20261130">
-<link rel="stylesheet" href="css/practice.css?v=20261130b">
+<link rel="stylesheet" href="css/styles.css?v=20261201">
+<link rel="stylesheet" href="css/practice.css?v=20261201">
 </head>
 <body>
 <div id="app">
@@ -53,12 +53,50 @@
         <button type="button" onclick="Practice.open('review')"><b>복습</b><small id="practice-review-info">어려웠던 문장</small></button>
         <button type="button" onclick="Practice.open('work')"><b>업무 영어</b><small>납기 · 견적 · 거래처</small></button>
       </div>
-      <section class="routine-library" aria-labelledby="routine-library-title">
-        <h2 id="routine-library-title">내 문장 모음</h2>
-        <div class="routine-library-links">
-          <button type="button" onclick="switchTab('gyeollon')"><b>결론부터 말하기</b><small id="library-gyeollon-count"></small></button>
-          <button type="button" onclick="switchTab('mouse')"><b>Mouth Dance</b><small id="library-mouse-count"></small></button>
-          <button type="button" onclick="switchTab('pattern')"><b>패턴영어</b><small id="library-pattern-count"></small></button>
+      <section class="course-library" aria-labelledby="course-library-title">
+        <h2 id="course-library-title">내 문장 모음</h2>
+        <div class="course-grid">
+          <article class="course-card">
+            <div class="course-card-heading">
+              <span class="course-mark" aria-hidden="true">↗</span>
+              <h3>결론부터 말하기</h3>
+              <span class="course-count" id="library-gyeollon-count"></span>
+            </div>
+            <p id="home-gyeollon-desc"></p>
+            <div class="course-progress"><div class="course-progress-track"><span id="home-gyeollon-bar"></span></div><span id="home-gyeollon-pct">0%</span></div>
+            <div class="course-actions"><button type="button" onclick="openApp('gyeollon')">문장 보기</button>
+              <button type="button" class="course-swap" onclick="openQuickSwap('gyeollon')">갈아끼우기</button></div>
+          </article>
+          <article class="course-card">
+            <div class="course-card-heading">
+              <span class="course-mark" aria-hidden="true">≈</span>
+              <h3>Mouth Dance</h3>
+              <span class="course-count" id="library-mouse-count"></span>
+            </div>
+            <p id="home-mouse-desc"></p>
+            <div class="course-progress"><div class="course-progress-track"><span id="home-mouse-bar"></span></div><span id="home-mouse-pct">0%</span></div>
+            <div class="course-actions"><button type="button" onclick="openApp('mouse')">문장 보기</button>
+              <button type="button" class="course-swap" onclick="openQuickSwap('mouse')">갈아끼우기</button></div>
+          </article>
+          <article class="course-card">
+            <div class="course-card-heading">
+              <span class="course-mark" aria-hidden="true">▦</span>
+              <h3>패턴영어 30일</h3>
+              <span class="course-count" id="library-pattern-count"></span>
+            </div>
+            <p id="home-pattern-desc"></p>
+            <div class="course-progress"><div class="course-progress-track"><span id="home-pattern-bar"></span></div><span id="home-pattern-pct">0%</span></div>
+            <div class="course-actions"><button type="button" onclick="openApp('pattern')">문장 보기</button>
+              <button type="button" class="course-swap" onclick="openQuickSwap('pattern')">갈아끼우기</button></div>
+          </article>
+          <article class="course-card">
+            <div class="course-card-heading">
+              <span class="course-mark" aria-hidden="true">◉</span>
+              <h3>5분 스피킹</h3>
+            </div>
+            <p id="home-speaking-desc"></p>
+            <div class="course-actions"><button type="button" onclick="openApp('speaking')">말하기 연습</button></div>
+          </article>
         </div>
       </section>
 
@@ -88,71 +126,6 @@
           <div class="sr-desc" id="home-sr-desc">어려움 체크 · 별표 문장을 이미지 연상으로 집중 복습해요</div>
         </div>
         <button class="sr-btn" type="button">복습 시작 →</button>
-      </div>
-
-      <!-- 1-Click Slot-Swapping Output Drill Launcher -->
-      <div class="home-swap-launcher">
-        <div class="hsl-top" onclick="openQuickSwap('gyeollon')">
-          <div class="hsl-badge">NEW · 실전 아웃풋 특화</div>
-          <div class="hsl-title">🔄 단어 갈아끼우기 · 응용 3연타 드릴</div>
-          <div class="hsl-desc">문장 뼈대는 고정하고 내 일상 단어만 바꿔 입에서 바로 튀어나오게 연습해요!</div>
-        </div>
-        <div class="hsl-btns">
-          <button type="button" class="hsl-chip gold" onclick="openQuickSwap('gyeollon')">📖 결론 갈아끼우기 →</button>
-          <button type="button" class="hsl-chip cyan" onclick="openQuickSwap('mouse')">💃 마우스 갈아끼우기 →</button>
-          <button type="button" class="hsl-chip green" onclick="openQuickSwap('pattern')">🎯 패턴 갈아끼우기 →</button>
-        </div>
-      </div>
-
-      <div class="section-title">📚 4단계 입체 학습 코스</div>
-      <div class="today-plan">
-        <div class="plan-card gold-accent" onclick="openApp('gyeollon')">
-          <div class="plan-icon">📖</div>
-          <div class="plan-body">
-            <div class="plan-name">결론부터 말하기</div>
-            <div class="plan-desc" id="home-gyeollon-desc">챕터를 선택해서 학습</div>
-          </div>
-          <div class="plan-progress">
-            <div class="plan-pct" id="home-gyeollon-pct">0%</div>
-            <div class="plan-pbar"><div class="plan-pfill" id="home-gyeollon-bar" style="background:var(--gold);width:0%"></div></div>
-          </div>
-        </div>
-
-        <div class="plan-card cyan-accent" onclick="openApp('mouse')">
-          <div class="plan-icon">💃</div>
-          <div class="plan-body">
-            <div class="plan-name">Mouth Dance</div>
-            <div class="plan-desc" id="home-mouse-desc">일상 주제별 원어민 표현</div>
-          </div>
-          <div class="plan-progress">
-            <div class="plan-pct" id="home-mouse-pct">0%</div>
-            <div class="plan-pbar"><div class="plan-pfill" id="home-mouse-bar" style="background:var(--cyan);width:0%"></div></div>
-          </div>
-        </div>
-
-        <div class="plan-card green-accent" onclick="openApp('pattern')">
-          <div class="plan-icon">🎯</div>
-          <div class="plan-body">
-            <div class="plan-name">패턴영어 30일</div>
-            <div class="plan-desc" id="home-pattern-desc">오늘의 패턴 학습하기</div>
-          </div>
-          <div class="plan-progress">
-            <div class="plan-pct" id="home-pattern-pct">0%</div>
-            <div class="plan-pbar"><div class="plan-pfill" id="home-pattern-bar" style="background:var(--green);width:0%"></div></div>
-          </div>
-        </div>
-
-        <div class="plan-card purple-accent" onclick="openApp('speaking')">
-          <div class="plan-icon">🎤</div>
-          <div class="plan-body">
-            <div class="plan-name">5분 스피킹</div>
-            <div class="plan-desc" id="home-speaking-desc">랜덤 주제로 5분 말하기</div>
-          </div>
-          <div class="plan-progress">
-            <div class="plan-pct">LIVE</div>
-            <div class="plan-pbar"><div class="plan-pfill" style="background:var(--purple);width:100%"></div></div>
-          </div>
-        </div>
       </div>
 
     </div>
