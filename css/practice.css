@@ -63,6 +63,9 @@
 .practice-rating{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
 .practice-rating select{min-height:44px;padding:0 6px;border:1px solid #394d40;border-radius:12px;background:#1a251e;color:#eaf4eb;font:inherit;font-size:13px;color-scheme:dark}
 .practice-rating button[aria-pressed="true"]{border-color:#bde99e;color:#d5f8bd}
+.practice-rating #practice-hard[aria-pressed="true"]{background:#bde99e;color:#142615;font-weight:800}
+.review-feedback{position:absolute;z-index:200;left:50%;bottom:calc(74px + var(--safe-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);pointer-events:none;opacity:0}
+.review-feedback.visible{opacity:1;padding:9px 15px;border:1px solid #89b879;border-radius:12px;background:#d5f8bd;color:#142615;font-size:13px;font-weight:800;text-align:center;box-shadow:0 4px 16px #0006}
 .practice-controls{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;padding:10px 14px calc(12px + var(--safe-bottom));background:#101613;border-top:1px solid #2b3b31}
 .practice-controls button:disabled,.practice-rating button:disabled{opacity:.38;cursor:default}
 .routine-launcher :focus-visible,.routine-shortcuts :focus-visible,#page-practice :focus-visible{outline:2px solid #bde99e;outline-offset:2px}

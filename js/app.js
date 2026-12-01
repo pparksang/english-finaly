@@ -573,6 +573,19 @@ function chRateAndNext(level) {
   } else {
     renderChapterStudy();
   }
+  if (level === 'hard') showReviewFeedback('복습에 저장했어요');
+}
+
+let reviewFeedbackTimer;
+function showReviewFeedback(message) {
+  const feedback = document.getElementById('review-feedback');
+  clearTimeout(reviewFeedbackTimer);
+  feedback.textContent = message;
+  feedback.classList.add('visible');
+  reviewFeedbackTimer = setTimeout(() => {
+    feedback.classList.remove('visible');
+    feedback.textContent = '';
+  }, 2500);
 }
 
 function chPrev() {

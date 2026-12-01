@@ -177,7 +177,7 @@ const Practice = (() => {
     retry.hidden = !hardCount;
     retry.textContent = hardCount ? '어려웠던 ' + hardCount + '문장 다시 연습' : '';
     byId('practice-rate').value = String(AudioEngine.getRate());
-    byId('practice-hard').setAttribute('aria-pressed', String(state.srs[item.id]?.level === 'hard'));
+    renderHardButton(item.id);
     const answer = byId('practice-answer');
     answer.disabled = phase === 'shadow' || phase === 'check';
     answer.setAttribute('aria-pressed', String(showAnswer));
@@ -349,13 +349,21 @@ const Practice = (() => {
     else render();
   }
 
+  function renderHardButton(id) {
+    const marked = state.srs[id]?.level === 'hard';
+    const button = byId('practice-hard');
+    button.setAttribute('aria-pressed', String(marked));
+    button.textContent = marked ? '✓ 복습 저장됨' : '어려움';
+  }
+
   function toggleHard() {
     const id = session.items[session.index].id;
     const wasHard = state.srs[id]?.level === 'hard';
     if (wasHard) delete state.srs[id];
     else state.srs[id] = { level: 'hard', due: Date.now(), updatedAt: Date.now() };
     save();
-    byId('practice-hard').setAttribute('aria-pressed', String(!wasHard));
+    renderHardButton(id);
+    showReviewFeedback(wasHard ? '어려움 표시를 해제했어요' : '복습에 저장했어요');
   }
 
   function toggleAnswer() {
